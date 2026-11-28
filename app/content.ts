@@ -83,7 +83,7 @@ export const portfolio = {
   "initials": "TK",
   "role": "Product Designer & Digital Builder",
   "email": "theodorekasyfillah06@gmail.com",
-  "avatar": "/Foto ceep.jpeg",
+  "avatar": "/Foto Sidang Ted.jpeg",
   "hero": {
     "greeting": "Hello,\nI'm Theo",
     "lineOne": "I love all things product, design, and technology.",
@@ -93,7 +93,7 @@ export const portfolio = {
   },
   "about": {
     "heading": "About Theo",
-    "description": "Hi! I'm Theodore Kasyfillah—feel free to call me Theo. I'm an Information Systems graduate from Universitas Indonesia with experience in product design, UX research, and product thinking. Alongside client design work, I've explored data analysis and full-stack development through university group projects. I enjoy understanding problems, collaborating across disciplines, and turning insights into useful digital experiences."
+    "description": "Hi! I'm Theodore Kasyfillah. I'm an Information Systems graduate from Universitas Indonesia with experience in product design, UX research, and product thinking. Alongside client design work, I've explored data analysis and full-stack development through university group projects. I enjoy understanding problems, collaborating across disciplines, and turning insights into useful digital experiences."
   },
   "education": {
     "degree": "Information Systems Graduate",

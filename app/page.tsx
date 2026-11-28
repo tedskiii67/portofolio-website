@@ -50,7 +50,6 @@ export default function Home() {
             <div className="hero-showcase">
               <HangingBadge back={
                 <div className="badge-back-content">
-                  <div className="badge-back-top"><span>THE OTHER SIDE</span></div>
                   <strong className="badge-back-monogram" aria-hidden="true">{portfolio.initials}</strong>
                   <div className="badge-back-intro"><strong>Still Theo.</strong><p>Curious about how people works.<br />Love to create something.</p></div>
                   <div className="badge-back-bottom"><span>If you found this, say hello here.</span><span>{portfolio.email}</span><div className="badge-barcode" aria-hidden="true" /></div>
