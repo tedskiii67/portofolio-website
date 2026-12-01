@@ -119,7 +119,7 @@ export function CaseStudyCarousel() {
                   </dl>
                 )}
                 <Link className="button button-light case-slide-cta" href={href} tabIndex={active === index ? 0 : -1}>
-                  Read case study <Icon name="arrow" />
+                  Read case study
                 </Link>
               </div>
             </article>
@@ -139,7 +139,7 @@ export function CaseStudyCarousel() {
               <span className="case-teaser-spark" aria-hidden="true"><Icon name="spark" /></span>
               <h3>More stories are brewing.</h3>
               <p>New case studies are on the way. In the meantime, there&apos;s plenty more to explore below.</p>
-              <a className="button button-glass" href="#work" tabIndex={active === studies.length ? 0 : -1}>Browse highlighted works <Icon name="down" /></a>
+              <a className="button button-glass" href="#work" tabIndex={active === studies.length ? 0 : -1}>Browse highlighted works</a>
             </div>
           </article>
         )}

@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import type { Article } from "../content";
-import { Icon } from "./icon";
 
 export function ArticleReader({ article, onClose }: { article: Article; onClose: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -30,7 +29,7 @@ export function ArticleReader({ article, onClose }: { article: Article; onClose:
       <header className="story-toolbar">
         <span>{article.placeholder ? "SAMPLE ARTICLE" : article.category}</span>
         <button type="button" onClick={() => dialogRef.current?.close()} autoFocus aria-label="Close article">
-          Back to notes <Icon name="close" />
+          Back to notes
         </button>
       </header>
       <article className="story-shell">
@@ -44,8 +43,8 @@ export function ArticleReader({ article, onClose }: { article: Article; onClose:
           {paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
         </div>
         <footer className="story-ending">
-          {article.url && <a className="button button-glass" href={article.url} target="_blank" rel="noreferrer">Read original <Icon name="arrow" /></a>}
-          <button className="button button-glass" type="button" onClick={() => dialogRef.current?.close()}>Back to all notes <Icon name="arrow" /></button>
+          {article.url && <a className="button button-glass" href={article.url} target="_blank" rel="noreferrer">Read original</a>}
+          <button className="button button-glass" type="button" onClick={() => dialogRef.current?.close()}>Back to all notes</button>
         </footer>
       </article>
     </dialog>

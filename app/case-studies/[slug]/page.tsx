@@ -185,7 +185,7 @@ export default async function CaseStudyPage({ params }: Props) {
         <div className="case-end">
           <div className="case-end-links">
             <Link className="button button-glass" href="/#case-studies"><Icon name="left" /> Back to case studies</Link>
-            {study.links?.map((link) => <a key={link.href} className="button button-light" href={link.href} target="_blank" rel="noreferrer">{link.label} <Icon name="arrow" /></a>)}
+            {study.links?.map((link) => <a key={link.href} className="button button-light" href={link.href} target="_blank" rel="noreferrer">{link.label}</a>)}
           </div>
 
           <section className="case-others" aria-labelledby="case-others-title">
@@ -202,7 +202,7 @@ export default async function CaseStudyPage({ params }: Props) {
                       <div className="case-other-copy">
                         <strong>{other.title}</strong>
                         <span className="case-other-tagline">{other.tagline}</span>
-                        <span className="case-other-cta">Read case study <Icon name="arrow" /></span>
+                        <span className="case-other-cta">Read case study</span>
                       </div>
                     </Link>
                   );

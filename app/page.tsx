@@ -50,7 +50,7 @@ export default function Home() {
             <div className="hero-showcase">
               <HangingBadge back={
                 <div className="badge-back-content">
-                  <strong className="badge-back-monogram" aria-hidden="true">{portfolio.initials}</strong>
+                  <Image className="badge-back-logo" src="/teds-logo.png" alt="" width={144} height={144} aria-hidden="true" />
                   <div className="badge-back-intro"><strong>Still Theo.</strong><p>Curious about how people works.<br />Love to create something.</p></div>
                   <div className="badge-back-bottom"><span>If you found this, say hello here.</span><span>{portfolio.email}</span><div className="badge-barcode" aria-hidden="true" /></div>
                 </div>
@@ -88,7 +88,7 @@ export default function Home() {
             <p><strong>{portfolio.education.degree}</strong><br />{portfolio.education.institution}<br />{portfolio.education.year}</p>
             <p>{portfolio.education.description}</p>
             <details className="experience-details">
-              <summary>Education highlights <Icon name="plus" /></summary>
+              <summary>Education highlights</summary>
               <ul>{portfolio.education.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
             </details>
           </article>
@@ -159,7 +159,6 @@ export default function Home() {
                     <details className="experience-details">
                       <summary>
                         Role highlights
-                        <Icon name="plus" />
                       </summary>
 
                       <ul>
@@ -196,7 +195,7 @@ export default function Home() {
         </section>}
 
         <section className="skills-section section-space" id="skills" aria-labelledby="skills-title">
-          <SectionHeading title="Theo’s Skills" description="Hard Skills & Soft Skills" />
+          <SectionHeading title="My Skills" description="Hard Skills & Soft Skills" />
           <h2 id="skills-title" className="sr-only">Skills</h2>
           <SkillsCarousel skills={portfolio.skills} />
         </section>
@@ -205,7 +204,7 @@ export default function Home() {
           <div className="contact-glow" aria-hidden="true" />
           <h2 id="contact-title">{portfolio.contact.heading}</h2>
           <p>{portfolio.contact.description}</p>
-          <a className="button button-light" href={`mailto:${portfolio.email}`}>Say hello <Icon name="arrow" /></a>
+          <a className="button button-light" href={`mailto:${portfolio.email}`}>Say hello</a>
           <a className="contact-email" href={`mailto:${portfolio.email}`}>{portfolio.email}</a>
         </section>
       </main>

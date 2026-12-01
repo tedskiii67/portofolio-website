@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Article, Project } from "../content";
@@ -38,13 +39,15 @@ export function Navigation() {
   return (
     <header className="nav-wrap">
       <nav className="glass navigation" aria-label="Main navigation">
-        <a className="wordmark" href={base || "#top"} aria-label={`${portfolio.name}, back to top`}>{portfolio.initials}</a>
+        <a className="wordmark" href={base || "#top"} aria-label={`${portfolio.name}, back to top`}>
+          <Image src="/teds-logo.png" alt="" width={40} height={40} priority />
+        </a>
         <div className="nav-links">
           {sections.map(({ id, label }) => (
             <a key={id} href={`${base}#${id}`} aria-current={active === id ? "location" : undefined}>{label}</a>
           ))}
         </div>
-        <a className="nav-contact" href={`${base}#contact`}>Let’s talk <Icon name="chat" /></a>
+        <a className="nav-contact" href={`${base}#contact`}>Let’s talk</a>
       </nav>
     </header>
   );
@@ -85,10 +88,10 @@ function DetailDialog({ item, onClose }: { item: Project | Article | null; onClo
         {(isProject ? item.details : item.body).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
         {isProject && <div className="tags">{item.stack.map((tag) => <span key={tag}>{tag}</span>)}</div>}
         <div className="dialog-links">
-          {caseStudy && <Link className="button button-light" href={`/case-studies/${caseStudy.slug}`}>Read case study <Icon name="arrow" /></Link>}
-          {isProject && !caseStudy && item.liveUrl && <a className="button button-light" href={item.liveUrl} target="_blank" rel="noreferrer">See Details <Icon name="arrow" /></a>}
-          {isProject && item.sourceUrl && <a className="button button-glass" href={item.sourceUrl} target="_blank" rel="noreferrer">Source code <Icon name="code" /></a>}
-          {!isProject && item.url && <a className="button button-light" href={item.url} target="_blank" rel="noreferrer">Read original <Icon name="arrow" /></a>}
+          {caseStudy && <Link className="button button-light" href={`/case-studies/${caseStudy.slug}`}>Read case study</Link>}
+          {isProject && !caseStudy && item.liveUrl && <a className="button button-light" href={item.liveUrl} target="_blank" rel="noreferrer">See Details</a>}
+          {isProject && item.sourceUrl && <a className="button button-glass" href={item.sourceUrl} target="_blank" rel="noreferrer">Source code</a>}
+          {!isProject && item.url && <a className="button button-light" href={item.url} target="_blank" rel="noreferrer">Read original</a>}
         </div>
       </div>
     </dialog>
@@ -117,7 +120,7 @@ export function ProjectCollection() {
               <div className="project-category"><span>{project.categories.join(" · ")}{getCaseStudyForProject(project.id) && <em className="case-badge">Case study</em>}</span><span>{project.year}</span></div>
               <div className="project-title"><h3>{project.title}</h3></div>
               <p className="project-summary">{project.summary}</p>
-              <span className="project-read-more">Read more <Icon name="arrow" /></span>
+              <span className="project-read-more">Read more</span>
               <div className="tags">{project.stack.map((tag) => <span key={tag}>{tag}</span>)}</div>
             </div>
           </button>
@@ -139,7 +142,7 @@ export function ArticleCollection() {
             <div className="article-top"><span className="article-icon"><Icon name="book" /></span><span>{article.placeholder ? "DEMO · " : ""}{article.category}</span></div>
             <h3>{article.title}</h3>
             <p>{article.summary}</p>
-            <div className="article-bottom"><span>{article.placeholder ? "Sample story" : <time dateTime={article.date}>{new Date(`${article.date}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}</time>}<span> · {article.readTime}</span></span><Icon name="arrow" /></div>
+            <div className="article-bottom"><span>{article.placeholder ? "Sample story" : <time dateTime={article.date}>{new Date(`${article.date}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}</time>}<span> · {article.readTime}</span></span></div>
           </button>
         ))}
       </div>

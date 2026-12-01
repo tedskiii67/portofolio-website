@@ -15,7 +15,7 @@ function SkillRun({ skills, levels }: SkillRunProps) {
         <div className="skill-marquee-set" key={copy}>
           {[0, 1, 2].map((repeat) => skills.map((skill) => (
             <span className="glass skill-marquee-item" key={`${repeat}-${skill}`}>
-              <i>✦</i><span>{skill}</span>{levels?.[skill] && <small>{levels[skill]}</small>}
+              <span>{skill}</span>{levels?.[skill] && <small>{levels[skill]}</small>}
             </span>
           )))}
         </div>
