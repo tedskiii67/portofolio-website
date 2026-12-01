@@ -88,7 +88,7 @@ export const portfolio = {
     "greeting": "Hello,\nI'm Theo",
     "lineOne": "I love all things product, design, and technology.",
     "lineTwo": "",
-    "description": "Hi!! I’m Theo, an Information Systems graduate with an interest in Product Management and digital product development. I enjoy connecting user needs, business goals, and technology to create experiences that actually useful for a lot of people.",
+    "description": "Hi!! I’m Theo, an Information Systems graduate with an interest in Digital product development. I enjoy connecting user needs, business goals, and technology to create experiences that actually useful for a lot of people.",
     "scrollLabel": "About Me"
   },
   "about": {
