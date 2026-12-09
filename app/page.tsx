@@ -159,6 +159,7 @@ export default function Home() {
                     <details className="experience-details">
                       <summary>
                         Role highlights
+                        <Icon name="plus" />
                       </summary>
 
                       <ul>

@@ -1241,6 +1241,9 @@ button svg, a svg {
 .experience-details summary svg {
   width: 12px;
   height: 12px;
+  margin-left: auto;
+  flex: 0 0 auto;
+  transition: transform .2s ease;
 }
 .experience-details[open] summary svg {
   transform: rotate(45deg);
@@ -3784,7 +3787,7 @@ button svg, a svg {
   transition: border-color .25s, transform .25s;
 }
 .case-points li::before {
-  content: "âœ¦";
+  content: "✦";
   color: var(--case-accent);
 }
 .case-points li:hover {
@@ -4089,7 +4092,7 @@ button svg, a svg {
   padding-top: 34px;
 }
 .case-quote::before {
-  content: "â€œ";
+  content: "“";
   position: absolute;
   top: -26px;
   left: -4px;
@@ -4113,7 +4116,7 @@ button svg, a svg {
   font-style: normal;
 }
 .case-quote cite::before {
-  content: "â€” ";
+  content: "— ";
 }
 /* Pinned image + caption; invisible steps below drive which frame is shown. */
 .scrolly {
