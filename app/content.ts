@@ -1286,6 +1286,155 @@ export const portfolio = {
           "statement": { "text": "Audiences didn't just want a bigger Superman. They wanted Superman to be a *symbol* of *hope* *again.*", "position": "end" }
         }
       ]
+    },
+    {
+      "slug": "ufc-analysis",
+      "projectId": "ufc-analysis",
+      "title": "Inside the Octagon",
+      "tagline": "Predicting who wins a UFC fight, and how many people pay to watch it, from fights that haven't happened yet.",
+      "year": "2025",
+      "accent": "#f43f4a",
+      "facts": [
+        { "label": "Role", "value": "Data analyst · university group project" },
+        { "label": "Context", "value": "Data science group project · Universitas Indonesia, Apr – Jun 2025" },
+        { "label": "Tasks", "value": "Fight outcome classification, pay-per-view sales regression" },
+        { "label": "Tools", "value": "Python, pandas, NumPy, scikit-learn, XGBoost, seaborn, Google Colab" }
+      ],
+      "metrics": [
+        { "value": "7,986", "label": "Historical fight records, 138 columns each" },
+        { "value": "70.6%", "label": "Hold-out accuracy calling a fighter's result" },
+        { "value": "0.95", "label": "R² on pay-per-view sales" },
+        { "value": "4,170", "label": "Upcoming bouts predicted" }
+      ],
+      "sections": [
+        {
+          "id": "overview",
+          "label": "Overview",
+          "title": "Two questions, one octagon.",
+          "body": [
+            "We were handed years of UFC history: every bout seen from one fighter's corner, with their body measurements, the event, the officials, and a round-by-round breakdown of every strike, takedown and second of control.",
+            "The brief had two parts. First, predict each fighter's result in a set of unseen bouts: win, loss, draw or no contest. Second, estimate how many pay-per-view buys an event would sell. My part covered the full pipeline for both: cleaning, feature engineering, modelling and the final predictions."
+          ],
+          "timeline": [
+            { "kicker": "Explore", "title": "Audit the data", "text": "Unique values, duplicates, missing values and outliers across all 138 columns." },
+            { "kicker": "Clean", "title": "Make it machine-readable", "text": "Impute, transform skewed stats, and parse fight notation like \"9 of 16\" and \"1:29\" into numbers." },
+            { "kicker": "Engineer", "title": "Build fighter profiles", "text": "Turn each fighter's history into a set of averages a model can use before the fight starts." },
+            { "kicker": "Model", "title": "Classify results, regress sales", "text": "XGBoost for both tasks, evaluated with stratified cross-validation and a hold-out set." }
+          ]
+        },
+        {
+          "id": "catch",
+          "label": "The catch",
+          "title": "The test set had none of the fight stats.",
+          "statement": { "text": "You can't predict a fight with stats from a fight that *hasn't* *happened* *yet.*" },
+          "body": [
+            "The training data described what happened inside the cage. The test data didn't: it had 25 columns instead of 138, with only who was fighting, where, and under which officials. Every strike count, takedown and control time was missing, because those bouts were treated as not yet fought.",
+            "So a model trained on in-fight numbers would have nothing to read at prediction time. The real problem wasn't choosing an algorithm. It was finding signal that exists before the first bell."
+          ],
+          "stats": [
+            { "value": 138, "label": "Columns in the training data" },
+            { "value": 25, "label": "Columns left in the test data" },
+            { "value": 1611, "label": "Unique fighters in training" },
+            { "value": 384, "label": "UFC events covered" }
+          ],
+          "table": {
+            "caption": "What each dataset knows about a bout.",
+            "columns": ["Training", "Test"],
+            "rows": [
+              { "label": "Fighter profile", "note": "Height, weight, reach, stance, date of birth", "cells": [true, true] },
+              { "label": "Event & officials", "note": "Venue, date, referee, weight division, title bout", "cells": [true, true] },
+              { "label": "Fight statistics", "note": "Strikes, takedowns, submissions, control time", "cells": [true, false], "highlight": true },
+              { "label": "Round-by-round breakdown", "note": "Rounds 1–5, by target and position", "cells": [true, false], "highlight": true },
+              { "label": "Result & win method", "cells": [true, false] },
+              { "label": "Pay-per-view sales", "cells": [true, false] }
+            ]
+          }
+        },
+        {
+          "id": "cleaning",
+          "label": "Cleaning",
+          "title": "Cleaning a dataset that was half empty.",
+          "body": [
+            "Most fights end before the championship rounds, so the later-round columns were almost entirely blank. The finishing-technique text was missing in 99.4% of rows, and judges' scores only exist when a fight goes to decision.",
+            "We dropped any column more than half empty, filled skewed numeric columns with the median and symmetric ones with the mean, and used the most common value for categories. Fight statistics followed a long tail of a few huge performances, so columns with more than ten distinct values and IQR outliers were log-transformed."
+          ],
+          "timeline": [
+            { "kicker": "Missing values", "title": "How empty each group of columns was", "metrics": [{ "value": "97.1%", "label": "Round 5 stats", "of": 100 }, { "value": "96.5%", "label": "Round 4 stats", "of": 100 }, { "value": "59.1%", "label": "Pay-per-view sales", "of": 100 }, { "value": "58.1%", "label": "Judges' scores", "of": 100 }, { "value": "49.0%", "label": "Round 3 stats", "of": 100 }, { "value": "15.8%", "label": "Reach", "of": 100 }] },
+            { "kicker": "Outliers", "title": "Log-transforming tamed the long tails", "text": "Rows flagged as IQR outliers, before and after the transform.", "points": ["Takedowns landed: 427 → 0", "Control time: 452 → 0", "Head strikes landed: 315 → 0", "Submission attempts: 336 → 55"] },
+            { "kicker": "Parsing", "title": "Turning fight notation into numbers", "points": ["\"9 of 16\" strike and takedown counts became 0.5625 accuracy ratios.", "\"1:29\" control times became 89 seconds.", "5' 9\" heights became 175.26 cm.", "Results L, D, NC and W became class labels 0–3."] }
+          ]
+        },
+        {
+          "id": "profiles",
+          "label": "Profiles",
+          "title": "A scouting report for every fighter.",
+          "body": [
+            "If we couldn't see the fight, we could see the fighter. For each of the 15 per-round statistics, from knockdowns and significant-strike accuracy to clinch, ground and control time, we averaged every fighter's past performance in each of the five rounds.",
+            "We built the same profile for the opponent's corner and joined both to every bout by name. A test-set bout with no stats could now be described by how both fighters usually perform, round by round, which is roughly what a coach's scouting report does. Debutants with no history got typical values instead."
+          ],
+          "stats": [
+            { "value": 15, "label": "Statistics tracked per round" },
+            { "value": 5, "label": "Rounds profiled" },
+            { "value": 2, "label": "Corners: fighter and opponent" },
+            { "value": 119, "label": "Features fed to the classifier" }
+          ],
+          "quote": { "text": "Every bout became a matchup between two histories: how this fighter tends to perform against how their opponent tends to perform." }
+        },
+        {
+          "id": "outcomes",
+          "label": "Outcomes",
+          "title": "Seven calls out of ten.",
+          "body": [
+            "We trained an XGBoost classifier (200 trees, depth 5, learning rate 0.1, 80% subsampling) on the profiles plus body measurements, stance, weight division and fight type. Five-fold stratified cross-validation landed between 68.6% and 70.8%, and the model scored 70.6% on a 20% hold-out set it had never seen.",
+            "Wins and losses were called with nearly identical skill, an F1 of about 0.71 each, so the model wasn't simply leaning toward one answer. Draws and no contests were another story: together they're under 2% of bouts, and the model never predicted them correctly. That's why the macro-averaged F1 sits at 0.36 even though overall accuracy is 70%."
+          ],
+          "stats": [
+            { "value": 70.6, "decimals": 1, "suffix": "%", "label": "Hold-out accuracy" },
+            { "value": 69.6, "decimals": 1, "suffix": "%", "label": "Mean 5-fold cross-validation accuracy" },
+            { "value": 0.71, "decimals": 2, "label": "F1 on wins and on losses" }
+          ],
+          "images": [
+            { "src": "/case-studies/ufc-analysis/confusion-matrix.svg", "width": 1200, "height": 860, "alt": "Confusion matrix of predicted versus actual results: 568 of 785 losses and 560 of 785 wins called correctly, and no draws or no contests", "caption": "Wins and losses mirror each other almost exactly. The rare outcomes are where the model has nothing to learn from." }
+          ],
+          "points": [
+            "Across the 4,170 unseen bouts, the model predicted 2,247 wins and 1,923 losses.",
+            "The near-even split matches the data: every bout appears once from each corner, so wins and losses are almost perfectly balanced."
+          ]
+        },
+        {
+          "id": "ppv",
+          "label": "Pay-per-view",
+          "title": "Sales follow the event, not the fighter.",
+          "body": [
+            "For the second task, we predicted pay-per-view sales. We ranked every available column with an ANOVA F-test, and the result was striking: the six strongest signals all described the event itself, which card it was and where it happened. The best fighter-level feature, weight, scored about a tenth of the top one.",
+            "That makes sense once you see it. Every fighter on a card shares the same pay-per-view number, so sales are a property of the night, driven by the main event and the venue rather than any one person in the undercard. We trained a standardised XGBoost regressor on those six event features."
+          ],
+          "timeline": [
+            { "kicker": "Feature ranking", "title": "ANOVA F-scores for pay-per-view sales", "text": "The top six were all about the event. The best fighter attribute came in far lower.", "metrics": [{ "value": "47.4", "label": "Event name", "of": 50 }, { "value": "31.8", "label": "Event code", "of": 50 }, { "value": "24.6", "label": "Event date", "of": 50 }, { "value": "19.1", "label": "Country", "of": 50 }, { "value": "18.3", "label": "State", "of": 50 }, { "value": "15.6", "label": "City", "of": 50 }, { "value": "4.4", "label": "Fighter weight (best fighter feature)", "of": 50 }] }
+          ],
+          "stats": [
+            { "value": 0.95, "decimals": 2, "label": "R² on the hold-out set" },
+            { "value": 7.03, "decimals": 2, "suffix": "%", "label": "Symmetric mean absolute % error" },
+            { "value": 26.8, "decimals": 1, "suffix": "k", "label": "Mean absolute error, in buys" }
+          ],
+          "statement": { "text": "Fans don't pay for a *fighter.* They pay for a *night.*", "position": "end" }
+        },
+        {
+          "id": "lessons",
+          "label": "Lessons",
+          "title": "What I'd do differently.",
+          "body": [
+            "Looking back with fresh eyes, a few choices made the scores look better than they would be in the real world. They're the most useful part of the project for me, because each one has a clear fix."
+          ],
+          "points": [
+            "Fighter profiles averaged a fighter's whole history, including the bout being predicted, so validation scores are likely optimistic. Profiles built only from earlier fights, with a time-based split, would be fairer.",
+            "Categories were label-encoded separately for training and test data, so the same referee or division could get a different number. One shared encoder fixes it.",
+            "59% of pay-per-view values were missing and filled with the median, so many targets were identical, which flatters R². Training only on events with real sales figures would give a truer read.",
+            "Draws and no contests need their own treatment, such as class weighting or a separate model, rather than hoping a general classifier picks them up."
+          ],
+          "statement": { "text": "The hardest part of prediction isn't the model. It's being *honest* about what you *knew* *before* the bell.", "position": "end" }
+        }
+      ]
     }
   ] satisfies CaseStudy[],
   "writing": [
