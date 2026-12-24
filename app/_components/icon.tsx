@@ -1,6 +1,6 @@
 import type { ReactNode, SVGProps } from "react";
 
-type IconName = "arrow" | "down" | "code" | "spark" | "book" | "pin" | "mail" | "chat" | "close" | "plus" | "left" | "right";
+type IconName = "arrow" | "down" | "code" | "spark" | "book" | "pin" | "mail" | "chat" | "close" | "plus" | "left" | "right" | "download" | "linkedin";
 
 export function Icon({ name, ...props }: SVGProps<SVGSVGElement> & { name: IconName }) {
   const paths: Record<IconName, ReactNode> = {
@@ -16,6 +16,8 @@ export function Icon({ name, ...props }: SVGProps<SVGSVGElement> & { name: IconN
     left: <path d="M20 12H4m6-6-6 6 6 6" />,
     right: <path d="M4 12h16m-6-6 6 6-6 6" />,
     chat: <><path d="M7 4h10a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-7l-6 3v-5a4 4 0 0 1-1-2V8a4 4 0 0 1 4-4Z" /><path d="M7 9h10M7 13h6" /></>,
+    download: <path d="M12 4v11m-5-5 5 5 5-5M5 20h14" />,
+    linkedin: <><rect x="3" y="3" width="18" height="18" rx="4" /><path d="M8 10.5V16M8 7.5v.01M12 16v-5.5m0 2.25a2.25 2.25 0 0 1 4.5 0V16" /></>,
   };
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>

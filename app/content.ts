@@ -83,7 +83,9 @@ export const portfolio = {
   "initials": "TK",
   "role": "Product Designer & Digital Builder",
   "email": "theodorekasyfillah06@gmail.com",
-  "avatar": "/Foto Sidang Ted.jpeg",
+  "avatar": "/theo-portrait.jpg",
+  "cv": "/cv/Theodore-Kasyfillah-CV.pdf",
+  "linkedin": "https://www.linkedin.com/in/theodore-kasyfillah-0ba985247/",
   "hero": {
     "greeting": "Hello,\nI'm Theo",
     "lineOne": "I love all things product, design, and technology.",
@@ -102,7 +104,7 @@ export const portfolio = {
     "description": "Graduated in Information Systems with coursework spanning human-computer interaction, digital product management, databases, information system design and analysis, and software development.",
     "highlights": [
       "Teaching Assistant for Digital Product Management in the 2025/2026 odd semester.",
-      "Relevant coursework: Human Computer Interaction, Digital Product Management, Database, IT Project Management, Information System Design Analysis, Information System Project, Platform-Based Programming, and Customer Relationship Management."
+      "Relevant coursework: Human Computer Interaction, Digital Product Management, Database, IT Project Management, Information System Design Analysis, Information System Project, ERP & Accounting, Platform-Based Programming, and Customer Relationship Management."
     ]
   },
   "stats": [
@@ -129,12 +131,13 @@ export const portfolio = {
       "role": "UX Designer Intern",
       "period": "Apr 2026 – Oct 2026",
       "type": "Internship",
-      "description": "Designing and refining customer-facing interfaces for XL PRIORITAS and XL SATU as part of ongoing product design work.",
+      "description": "Enhanced existing XL PRIORITAS features in the myXL App, a product serving millions of active users.",
       "highlights": [
-        "Support UI/UX execution across digital products and customer touchpoints for two telecommunications services.",
-        "Collaborate with cross-functional teams to align designs with product guidelines."
+        "Delivered end-to-end user flows, wireframes, and high-fidelity prototypes in Figma for existing XL PRIORITAS features.",
+        "Partnered with Product Owners and developers in cross-functional teams to translate business requirements and user feedback into user-centered, implementation-ready designs.",
+        "Maintained design consistency across features by applying the myXL design system and supporting smooth developer handoff."
       ],
-      "current": true
+      "current": false
     },
     {
       "id": "freelance",
@@ -142,15 +145,31 @@ export const portfolio = {
       "logo": "",
       "initials": "FR",
       "company": "Independent",
-      "role": "Freelance UX Designer",
+      "role": "Freelance UI/UX Designer",
       "period": "Mar 2024 – Present",
       "type": "Freelance",
-      "description": "Working with 10+ clients to translate user needs and business requirements into web and mobile experiences.",
+      "description": "Designed web and mobile products for 10+ clients across various industries, owning the process from requirement gathering to developer handoff.",
       "highlights": [
-        "Deliver wireframes, interactive prototypes, and high-fidelity interfaces.",
-        "Work directly with clients to define requirements and reflect their business goals."
+        "Led client discovery sessions to define project scope, user needs, and business objectives before design kickoff.",
+        "Delivered wireframes, interactive prototypes, and high-fidelity UI in Figma, iterating on client feedback and usability findings to meet project goals."
       ],
       "current": true
+    },
+    {
+      "id": "teaching-assistant",
+      "startDate": "2025-07",
+      "logo": "",
+      "initials": "TA",
+      "company": "Universitas Indonesia",
+      "role": "Teaching Assistant · Digital Product Management",
+      "period": "Jul 2025 – Jan 2026",
+      "type": "Teaching",
+      "description": "Supported the Digital Product Management course, guiding students through product research and strategy work.",
+      "highlights": [
+        "Mentored 20+ students on product research, problem identification, and individual assignments.",
+        "Evaluated digital product strategy projects from 6 teams (24 students), providing actionable feedback on ideation, planning, and execution."
+      ],
+      "current": false
     },
     {
       "id": "180dc",
@@ -161,10 +180,10 @@ export const portfolio = {
       "role": "Outsourced Project Analyst",
       "period": "Jun 2025 – Aug 2025",
       "type": "Project-based",
-      "description": "Engaged as an external project analyst to audit a client application, translating user behavior and application-flow analysis into actionable UX recommendations.",
+      "description": "Conducted usability testing and a UX audit of a client's app flows, identifying key friction points and growth opportunities.",
       "highlights": [
-        "Analyzed user behavior data and application flows to identify usage patterns, pain points, and product improvement opportunities.",
-        "Collaborated remotely with the project team to synthesize audit findings into practical product and UX recommendations."
+        "Benchmarked features, user journeys, and market positioning against competitors.",
+        "Delivered prioritized, research-backed recommendations to support product improvements and the client's market expansion."
       ],
       "current": false
     },
@@ -173,15 +192,15 @@ export const portfolio = {
       "startDate": "2024-03",
       "logo": "/logos/ristek.png",
       "initials": "RI",
-      "company": "Ristek Fasilkom UI",
-      "role": "Digital Product Designer",
+      "company": "RISTEK Fasilkom UI",
+      "role": "Digital Product Designer → Lead of Digital Product Design",
       "period": "Mar 2024 – Feb 2026",
       "type": "Organization",
-      "description": "Progressed from Digital Product Designer to Division Lead, collaborating with engineers and product managers while mentoring new designers.",
+      "description": "Collaborated with engineers and Product Managers across multiple digital product projects, later promoted to Lead of Digital Product Design.",
       "highlights": [
-        "Delivered designs that balanced user needs and technical constraints.",
-        "Earned the Best Member award in Q2 for consistent delivery and teamwork.",
-        "Led talent recruitment and mentoring for new UI/UX designers."
+        "Mentored new UI/UX talents as Lead of Digital Product Design.",
+        "Earned the Best Member (Q2) recognition for consistent delivery and teamwork.",
+        "Delivered designs that balanced user needs and technical constraints."
       ],
       "current": false
     },
@@ -194,10 +213,10 @@ export const portfolio = {
       "role": "Creative Manager",
       "period": "Nov 2023 – Nov 2024",
       "type": "Organization",
-      "description": "Led a 30+ person creative team, including 6 PICs/VPICs, to define and execute the event's visual direction across digital and physical materials.",
+      "description": "Led a 30+ member creative team across Visual Design & Branding, Documentation & Production, and Decoration & Event Setup.",
       "highlights": [
-        "Coordinated creative strategy with multiple divisions to align with program goals.",
-        "Maintained visual consistency through structured design feedback and design systems."
+        "Oversaw creative direction, project execution, resource allocation, and budget management.",
+        "Coordinated creative strategy with multiple divisions to align with program goals."
       ],
       "current": false
     },
@@ -208,7 +227,7 @@ export const portfolio = {
       "initials": "OH",
       "company": "Open House Fasilkom UI 2023",
       "role": "UI/UX Staff",
-      "period": "August 2023 - November 2023",
+      "period": "Aug 2023 – Nov 2023",
       "type": "Organization",
       "description": "Designed a user-friendly registration page by conducting user analysis and iterative improvements. Helped drive 750+ sign-ups by enhancing the user experience and aligning the flow with event goals.",
       "highlights": [

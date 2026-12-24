@@ -45,6 +45,14 @@ export default function Home() {
                   </div>
                 ))}
               </div>
+              <div className="hero-actions">
+                <a className="button button-light" href={portfolio.cv} download="Theodore-Kasyfillah-CV.pdf">
+                  <Icon name="download" /> Download CV
+                </a>
+                <a className="button button-glass" href={portfolio.linkedin} target="_blank" rel="noreferrer">
+                  <Icon name="linkedin" /> LinkedIn
+                </a>
+              </div>
             </div>
 
             <div className="hero-showcase">
@@ -205,7 +213,11 @@ export default function Home() {
           <div className="contact-glow" aria-hidden="true" />
           <h2 id="contact-title">{portfolio.contact.heading}</h2>
           <p>{portfolio.contact.description}</p>
-          <a className="button button-light" href={`mailto:${portfolio.email}`}>Say hello</a>
+          <div className="contact-actions">
+            <a className="button button-light" href={`mailto:${portfolio.email}`}><Icon name="mail" /> Say hello</a>
+            <a className="button button-glass" href={portfolio.linkedin} target="_blank" rel="noreferrer"><Icon name="linkedin" /> LinkedIn</a>
+            <a className="button button-glass" href={portfolio.cv} download="Theodore-Kasyfillah-CV.pdf"><Icon name="download" /> Download CV</a>
+          </div>
           <a className="contact-email" href={`mailto:${portfolio.email}`}>{portfolio.email}</a>
         </section>
       </main>

@@ -24,7 +24,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const study = getCaseStudy((await params).slug);
   if (!study) return {};
   const title = `${study.title} — Case Study · ${portfolio.name}`;
-  return { title, description: study.tagline, openGraph: { title, description: study.tagline, type: "article" } };
+  const url = `/case-studies/${study.slug}`;
+  return {
+    title,
+    description: study.tagline,
+    alternates: { canonical: url },
+    openGraph: { title, description: study.tagline, url, siteName: portfolio.name, type: "article" },
+    twitter: { card: "summary_large_image", title, description: study.tagline },
+  };
 }
 
 const pad = (value: number) => String(value).padStart(2, "0");

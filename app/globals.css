@@ -2158,6 +2158,16 @@ button svg, a svg {
   margin: 18px auto 24px;
   line-height: 1.8;
 }
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.hero-actions .button,
+.contact-actions .button {
+  gap: 9px;
+}
 .contact-email {
   display: block;
   width: fit-content;
@@ -4695,4 +4705,76 @@ button svg, a svg {
 }
 .case-section-home .section-heading > p {
   margin-inline: auto;
+}
+
+/* 404 page */
+.not-found {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding-block: 140px 80px;
+}
+.not-found-panel {
+  position: relative;
+  overflow: hidden;
+  width: min(100%, 720px);
+  padding: clamp(32px, 6vw, 64px);
+  border-radius: 28px;
+  text-align: center;
+}
+.not-found-code {
+  margin: 0;
+  font-size: clamp(88px, 18vw, 160px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.05em;
+  background: linear-gradient(120deg, #c9a8ff, #7fd3ff 55%, #ffb8e6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.not-found-panel h1 {
+  margin: 16px 0 12px;
+  font-size: clamp(26px, 4vw, 36px);
+}
+.not-found-panel > p:not(.not-found-code) {
+  max-width: 460px;
+  margin: 0 auto;
+  color: #b9b3c9;
+}
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+.not-found-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px;
+  margin: 32px 0 0;
+  padding: 24px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+  list-style: none;
+}
+.not-found-links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  color: #d3d6dd;
+  transition: background .2s, color .2s;
+}
+.not-found-links a:hover {
+  background: rgba(255, 255, 255, .06);
+  color: #fff;
+}
+.not-found-links svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
 }
